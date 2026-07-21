@@ -2366,6 +2366,14 @@ impl EnvOptions {
             }
         }
     }
+
+    /// Use O_DIRECT for writes through this EnvOptions (e.g. the SstFileWriter).
+    /// Affects only the write path; reads of the resulting file stay buffered.
+    pub fn set_use_direct_writes(&mut self, v: bool) {
+        unsafe {
+            crocksdb_ffi::crocksdb_envoptions_set_use_direct_writes(self.inner, v);
+        }
+    }
 }
 
 impl Drop for EnvOptions {
